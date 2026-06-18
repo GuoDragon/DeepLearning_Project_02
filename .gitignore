@@ -1,0 +1,50 @@
+﻿# Python cache and local runtime
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+*env/
+深度学习实验2_env/
+
+# Local package and model caches
+pip_cache/
+code/
+huggingface_cache/
+.cache/
+.hf_cache/
+
+# Generated data and checkpoints
+data/processed/
+checkpoints/
+runs/
+outputs/
+tmp/
+temp/
+
+# Full model weights and large training artifacts
+pytorch_model*.bin
+model*.bin
+model*.safetensors
+*.ckpt
+*.pt
+*.pth
+
+# Keep the submitted LoRA adapter only
+!adapters/lora_adapter/adapter_model.safetensors
+
+# Logs and local machine files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# IDE metadata
+.idea/
+.vscode/

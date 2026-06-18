@@ -1,0 +1,13 @@
+{
+  "base_model": "Qwen/Qwen2.5-0.5B",
+  "method": "LoRA",
+  "train_samples": 1895,
+  "epochs": 1,
+  "batch_size": 4,
+  "grad_accum": 2,
+  "learning_rate": 0.0002,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "training_time_minutes": 4.92,
+  "final_loss": 1.217658489565306
+}

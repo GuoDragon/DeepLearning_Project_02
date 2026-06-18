@@ -1,0 +1,63 @@
+# Instruction Fine-tuning 训练配置 (Alpaca-style + LoRA)
+project:
+  name: "Project2_TaskA_Finetuning"
+  seed: 42
+
+model:
+  # 小型底座模型，适合课程实验与有限显存环境
+  base_model: "Qwen/Qwen2.5-0.5B"
+  trust_remote_code: false
+  use_qlora: false  # 0.5B 模型 8GB 显存足够 LoRA；显存紧张时可改为 true
+
+data:
+  # 开源 Alpaca-style 指令数据集
+  dataset_name: "yahma/alpaca-cleaned"
+  max_samples: 2000        # 课程要求 >=1000；此处取 2000 条平衡效果与训练时间
+  train_ratio: 0.95
+  test_ratio: 0.05
+  max_seq_length: 512
+  output_dir: "data/processed"
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+training:
+  output_dir: "adapters/lora_adapter"
+  num_train_epochs: 1
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 2
+  learning_rate: 2.0e-4
+  warmup_ratio: 0.03
+  weight_decay: 0.01
+  logging_steps: 5
+  save_steps: 100
+  save_total_limit: 2
+  fp16: true
+  bf16: false
+  gradient_checkpointing: true
+  optim: "adamw_torch"
+  lr_scheduler_type: "cosine"
+  report_to: "none"
+  max_steps: -1  # GPU 完整训练 1 epoch
+
+logging:
+  log_file: "results/training_log.txt"
+  loss_plot: "results/loss_curve.png"
+
+inference:
+  max_new_tokens: 256
+  temperature: 0.7
+  top_p: 0.9
+  do_sample: true
